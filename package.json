@@ -1,17 +1,44 @@
 {
   "name": "@agentready/cli",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "AgentReady.me agent journey audits and verified fixes from the command line",
+  "author": "AgentReady Team <team@agentready.me>",
   "type": "module",
-  "bin": { "agentready": "bin/agentready.mjs" },
-  "engines": { "node": ">=18" },
-  "files": ["bin", "README.md"],
-  "keywords": ["agentready", "ai-agents", "website-audit", "mcp", "llms-txt", "cli"],
-  "homepage": "https://www.agentready.me/developers",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/msanchezgrice/agentready-tools.git"
+  "bin": {
+    "agentready": "bin/agentready.mjs"
   },
-  "publishConfig": { "access": "public" },
-  "scripts": { "smoke": "node bin/agentready.mjs --help" }
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "keywords": [
+    "agentready",
+    "ai-agents",
+    "website-audit",
+    "mcp",
+    "llms-txt",
+    "openapi",
+    "cli"
+  ],
+  "homepage": "https://www.agentready.me/developers",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "smoke": "node bin/agentready.mjs --help",
+    "lint": "node scripts/lint.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
 }

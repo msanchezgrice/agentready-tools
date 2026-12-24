@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentReady developers: check llms.txt, OpenAPI and HTML for agents</title>
+<meta name="description" content="Paste an llms.txt, OpenAPI file or HTML page and see which lines stop an AI agent, with a corrected file to copy. Runs in your browser, no login.">
+<link rel="canonical" href="https://www.agentready.me/developers">
+<link rel="service-desc" type="application/json" href="https://www.agentready.me/openapi.json">
+<link rel="alternate" type="text/markdown" href="https://www.agentready.me/llms.txt" title="llms.txt">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffd84d' d='M2 9h28v14H2z'/%3E%3Cpath d='M7 16h18' stroke='%23172033' stroke-width='4'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#e8ecf1">
+<meta property="og:title" content="See your site the way an agent reads it">
+<meta property="og:description" content="Check an llms.txt, OpenAPI file or HTML page and copy the corrected version.">
+<meta property="og:site_name" content="AgentReady">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.agentready.me/developers">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AgentReady validator",
+  "url": "https://www.agentready.me/developers",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "AgentReady", "url": "https://www.agentready.me/" },
+  "potentialAction": {
+    "@type": "AssessAction",
+    "name": "Scan a public website for agent readiness",
+    "target": { "@type": "EntryPoint", "urlTemplate": "https://www.agentready.me/api/v1/scan", "httpMethod": "POST", "contentType": "application/json" }
+  }
+}
+</script>
+<style>{{STYLES}}</style>
+</head>
+<body>
+<a class="skip" href="#validator">Skip to the validator</a>
+<header class="top">
+  <a class="brand" href="https://www.agentready.me/">AgentReady</a>
+  <nav aria-label="Main">
+    <a href="#checks">Checks</a>
+    <a href="#connect">Connect</a>
+    <a href="#interfaces">Interfaces</a>
+    <a href="https://www.agentready.me/pricing">Pricing</a>
+  </nav>
+  <a class="button" href="https://www.agentready.me/#scan">Scan a live URL</a>
+</header>
+
+<main>
+  <div class="intro">
+    <h1>See your site the way an agent reads it</h1>
+    <p>Pick a sample or paste your own llms.txt, OpenAPI file or HTML. The lines that stop an agent are marked, and the corrected file is ready to copy. Everything runs in this tab. Nothing is uploaded.</p>
+  </div>
+
+  <section id="validator" class="tool" aria-label="Agent-readiness validator">
+    <div class="sites" id="sites" role="group" aria-label="Choose a site"></div>
+    <div class="bench">
+      <div class="source">
+        <div class="bar">
+          <div class="files" id="files" role="group" aria-label="Choose a file"></div>
+          <label class="kind" id="kind-wrap" hidden>Read as
+            <select id="kind"><option value="">Detect format</option><option value="llms">llms.txt</option><option value="openapi">OpenAPI</option><option value="html">HTML</option></select>
+          </label>
+        </div>
+        <div class="editor" id="editor">
+          <div class="gutter" id="gutter" aria-hidden="true"></div>
+          <pre id="paint" aria-hidden="true"></pre>
+          <textarea id="input" aria-label="File to check" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" placeholder="Paste an llms.txt, OpenAPI file or HTML page"></textarea>
+        </div>
+      </div>
+      <div class="report" id="report">
+        <noscript><p>The validator needs JavaScript. You can also run <code>agentready validate</code> from the command line.</p></noscript>
+      </div>
+    </div>
+    <div class="fix" id="fix" hidden>
+      <div class="fix-head">
+        <div><h2>Corrected file</h2><p id="fix-note"></p></div>
+        <div class="fix-actions">
+          <button type="button" class="button quiet" id="apply">Load into editor</button>
+          <button type="button" class="button" id="copy">Copy corrected file</button>
+        </div>
+      </div>
+      <div class="fix-body">
+        <div class="editor static" tabindex="0" role="region" aria-label="Corrected file"><div class="gutter" id="fix-gutter" aria-hidden="true"></div><pre id="fix-code"></pre></div>
+        <div class="left"><h3>Left for you</h3><ul id="manual"></ul></div>
+      </div>
+    </div>
+    <p class="sr" id="status" role="status"></p>
+  </section>
+
+  <section id="checks" class="block">
+    <div class="block-head">
+      <h2>What gets checked</h2>
+      <p>Each format is scored out of 100. A warning earns half the points, and checks that don’t apply are left out. The score describes one file. It doesn’t predict ranking, and it isn’t a certification.</p>
+    </div>
+    <div class="rules-grid">{{CHECK_TABLES}}
+    </div>
+  </section>
+
+  <section id="connect" class="block">
+    <div class="block-head">
+      <h2>Check a live site from your own tools</h2>
+      <p>The hosted service loads a public URL, returns findings with stable ids and a Fix Pack, then checks the same ids again after you deploy. No key is needed.</p>
+    </div>
+    <div class="connect">
+      <figure><figcaption><strong>MCP server</strong> for Claude Code and other agents</figcaption><div class="snippet"><pre><code>claude mcp add --transport http agentready https://www.agentready.me/api/mcp</code></pre><button type="button" class="copy-one">Copy<span class="sr"> MCP command</span></button></div></figure>
+      <figure><figcaption><strong>REST</strong> for scripts</figcaption><div class="snippet"><pre><code>curl -X POST https://www.agentready.me/api/v1/scan \
+  -H 'content-type: application/json' \
+  -d '{"url":"https://example.com"}'</code></pre><button type="button" class="copy-one">Copy<span class="sr"> REST request</span></button></div></figure>
+      <figure><figcaption><strong>Command line</strong> for offline checks in CI, from a clone of the tools repository</figcaption><div class="snippet"><pre><code>node bin/agentready.mjs validate public/llms.txt --min 80</code></pre><button type="button" class="copy-one">Copy<span class="sr"> CLI command</span></button></div></figure>
+    </div>
+  </section>
+
+  <section id="interfaces" class="block">
+    <div class="block-head">
+      <h2>Public interfaces</h2>
+      <p>Use the v1 path for new work. If a version is retired, you get at least 180 days’ notice and standard Deprecation and Sunset headers.</p>
+    </div>
+    <table class="endpoints">
+      <thead><tr><th scope="col">Address</th><th scope="col">What it is for</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>POST /api/v1/scan</code></th><td>Scan a public website. Scans are not published by default.</td></tr>
+        <tr><th scope="row"><code>GET /api/v1/report</code></th><td>Read a report you chose to publish. Links are unlisted and expire after 30 days.</td></tr>
+        <tr><th scope="row"><code>POST /api/mcp</code></th><td>Streamable HTTP endpoint for scans, Fix Packs, verification and focused checks.</td></tr>
+        <tr><th scope="row"><a href="https://www.agentready.me/.well-known/mcp.json">/.well-known/mcp.json</a></th><td>MCP server card with the current tool list.</td></tr>
+        <tr><th scope="row"><a href="https://www.agentready.me/openapi.json">/openapi.json</a></th><td>Typed contract for the REST API.</td></tr>
+        <tr><th scope="row"><a href="https://www.agentready.me/.well-known/api-catalog">/.well-known/api-catalog</a></th><td>RFC 9727 catalog of every public interface.</td></tr>
+        <tr><th scope="row"><a href="https://www.agentready.me/llms.txt">/llms.txt</a></th><td>Product and resource index for agents.</td></tr>
+        <tr><th scope="row"><a href="https://www.agentready.me/agents.md">/agents.md</a></th><td>Safe actions, consent boundaries and when to use AgentReady.</td></tr>
+        <tr><th scope="row"><a href="https://www.agentready.me/agents">/agents</a></th><td>Setup guide for connecting an agent.</td></tr>
+        <tr><th scope="row"><a href="https://www.agentready.me/skills/agentready-audit/SKILL.md">/skills/agentready-audit/SKILL.md</a></th><td>Installable audit skill.</td></tr>
+        <tr><th scope="row"><a href="https://www.agentready.me/methodology">/methodology</a></th><td>What the hosted score measures, and its limits.</td></tr>
+        <tr><th scope="row"><a href="https://www.agentready.me/deprecation-policy.md">/deprecation-policy.md</a></th><td>Version retirement notice and compatibility guarantees.</td></tr>
+      </tbody>
+    </table>
+    <p class="aside">Public scans read public pages and need no login. Private projects, repository connections and billing stay in the signed-in app.</p>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="https://www.agentready.me/">AgentReady</a>
+  <nav aria-label="Footer">
+    <a href="https://www.agentready.me/about">About</a>
+    <a href="https://www.agentready.me/contact">Contact</a>
+    <a href="https://www.agentready.me/privacy">Privacy</a>
+    <a href="https://www.agentready.me/terms">Terms</a>
+  </nav>
+</footer>
+<script>{{SCRIPT}}</script>
+</body>
+</html>
